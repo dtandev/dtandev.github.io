@@ -1,0 +1,28 @@
+{{/* GoatCounter: every page is counted; the site-wide total is shown in the homepage footer only. */}}
+{{- if hugo.IsProduction }}
+<script data-goatcounter="https://dtanajewski.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+{{- if .IsHome }}
+<style>
+  .visit-counter { text-align: center; font-size: .75rem; opacity: .6; padding-bottom: .5rem; }
+</style>
+<script>
+  // Needs "Allow adding visitor counts on your website" turned on in GoatCounter's settings;
+  // without it the request fails and the footer simply shows nothing.
+  document.addEventListener('DOMContentLoaded', function () {
+    var footer = document.querySelector('footer');
+    if (!footer) return;
+    fetch('https://dtanajewski.goatcounter.com/counter/TOTAL.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.count) return;
+        var p = document.createElement('p');
+        p.className = 'visit-counter';
+        p.textContent = 'Visits: ' + d.count;
+        footer.appendChild(p);
+      })
+      .catch(function () {});
+  });
+</script>
+{{- end }}
+{{- end }}
